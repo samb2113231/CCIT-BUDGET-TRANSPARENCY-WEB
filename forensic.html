@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7fa">
+<title>CCIT Budget Transparency Portal</title>
+<script>
+try {
+  var savedTheme = JSON.parse(localStorage.getItem("theme"));
+  document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+} catch (e) { document.documentElement.dataset.theme = "light"; }
+</script>
+<link rel="stylesheet" href="style(frontend).css">
+</head>
+<body>
+
+<section id="auth" class="auth">
+  <button type="button" class="theme-toggle theme-float"> Light</button>
+
+  <form class="card auth-card" id="loginForm">
+    <h1 class="logo">CCIT</h1>
+    <h2>Budget Transparency Portal</h2>
+    <div class="roles" id="roles">
+      <button type="button" data-role="student" class="on">Student</button>
+      <button type="button" data-role="adviser">Adviser</button>
+      <button type="button" data-role="admin">Admin</button>
+      <button type="button" data-role="treasurer">Treasurer</button>
+    </div>
+
+    <div class="fields" id="studentFields">
+      <label>Full name<input type="text" id="loginName" placeholder="" autocomplete="name"></label>
+      <label>Class<input type="text" id="loginClass" placeholder=""></label>
+    </div>
+
+ <div class="fields hidden" id="staffFields">
+  <label>
+    Email
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Enter your email"
+      autocomplete="username"
+    >
+  </label>
+
+  <label>
+    Password
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      minlength="5"
+    >
+  </label>
+</div>
+    <button class="btn" type="submit">Log in</button>
+    <p class="center small" id="signupRow"><a href="#" id="toSignup">Don't have an account? Sign up</a></p>
+    <p class="center tiny muted" id="hint">Enter your name and class to continue</p>
+  </form>
+
+  <form class="card auth-card hidden" id="signupForm">
+    <h1 class="logo">CCIT</h1>
+    <h2>Create your account</h2>
+    <label>Account role<select id="suRole"><option value="student">Student</option><option value="admin">Admin</option><option value="treasurer">Treasurer</option></select></label>
+    <p class="muted small" id="signupDescription">Enter your name and class.</p>
+    <label>Full name<input type="text" id="suName" placeholder="Juan Dela Cruz" autocomplete="name" required></label>
+    <label id="suClassLabel">Class<input type="text" id="suClass" placeholder="e.g. BSIT 3-A" required></label>
+    <div id="suStaffFields" class="fields hidden">
+      <label>Email<input type="email" id="suEmail" autocomplete="email"></label>
+      <label>Password<input type="password" id="suPassword" minlength="8" autocomplete="new-password"></label>
+      <label>Confirm password<input type="password" id="suConfirmPassword" minlength="8" autocomplete="new-password"></label>
+    </div>
+    <p id="staffApprovalNote" class="muted small hidden">Your account must be verified by the Adviser before you can log in.</p>
+    <button class="btn" type="submit">Create account</button>
+    <p class="center small"><a href="#" id="toLogin">Already have an account? Log in</a></p>
+  </form>
+</section>
+
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><b>CCIT</b><span>Budget Transparency</span></div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><span id="roleLabel">Student Account</span><a href="#" id="signOut">Sign out</a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="pageTitle"></h1><p class="muted small" id="pageSub"></p></div>
+      <div class="top-right">
+        <button type="button" class="theme-toggle"> Light</button>
+        <div class="avatar" id="avatar">K</div>
+      </div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script(frontend).js"></script>
+</body>
+</html>
